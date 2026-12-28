@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social App | Lecture demo</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><h1>Social App</h1><span id="session">Not signed in</span></header>
+<main>
+<section id="auth">
+<h2>Sign in</h2>
+<form id="login"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button>Log in</button></form>
+<details><summary>Create or verify an account</summary>
+<form id="signup"><label>First name<input name="firstName" required></label><label>Last name<input name="lastName" required></label><label>Username<input name="username" required></label><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label><button>Sign up</button></form>
+<form id="verify"><label>Email<input name="email" type="email" required></label><label>Verification code<input name="code" pattern="[0-9]{6}" required></label><button>Verify email</button><button type="button" id="resend-code" class="secondary">Resend code</button></form>
+</details>
+</section>
+<section id="profile" hidden>
+<div class="row"><h2>Your profile</h2><button id="logout" class="secondary">Sign out</button></div>
+<p id="profile-name"></p>
+<form id="profile-form"><label>Bio<input name="bio" maxlength="200"></label><button>Update bio</button></form>
+<form id="profile-upload"><label>Profile image<input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label><button>Upload profile image</button></form>
+</section>
+<div id="workspace" hidden>
+<section><h2>Create post</h2>
+<form id="post-form"><label>What’s on your mind?<textarea name="content" maxlength="5000"></textarea></label><label>Attachment (optional)<input name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,application/pdf"></label><label>Visibility<select name="privacy"><option value="public">Public</option><option value="friends">Friends</option><option value="private">Private</option></select></label><button>Publish</button></form>
+</section>
+<section><div class="row"><h2>Feed</h2><button class="secondary" id="reload-feed">Refresh</button></div><div id="feed"></div></section>
+<section><h2>Find friends</h2><form id="search"><label>Search by name or username<input name="search"></label><button>Search</button></form><div id="search-results"></div><div class="row"><h3>Pending requests</h3><button id="reload-friends" class="secondary">Refresh</button></div><div id="friend-requests"></div></section>
+<section><div class="row"><h2>Notifications <span id="unread"></span></h2><button id="reload-notifications" class="secondary">Refresh</button><button id="read-all" class="secondary">Mark all read</button></div><div id="notifications"></div>
+<details><summary>Enable Firebase push notifications</summary>
+<p>Use the web app configuration and public VAPID key from Firebase Console. HTTPS or localhost is required.</p>
+<form id="push"><label>Firebase web configuration (JSON)<textarea name="config" placeholder='{"apiKey":"...","projectId":"...","messagingSenderId":"...","appId":"..."}' required></textarea></label><label>Public VAPID key<input name="vapid" required></label><button>Enable browser notifications</button></form>
+</details>
+</section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
